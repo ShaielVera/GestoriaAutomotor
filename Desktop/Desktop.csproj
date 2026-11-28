@@ -9,11 +9,50 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove=".env" />
+    <None Remove="Reports\Usuarios.rdlc" />
+    <None Remove="Reports\Empleados.rdlc" />
+    <None Remove="Reports\VehiculosxUsuario.rdlc" />
+    <None Remove="Reports\TurnosxEmpleado.rdlc" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Reports\Usuarios.rdlc" />
+    <EmbeddedResource Include="Reports\Empleados.rdlc" />
+    <EmbeddedResource Include="Reports\VehiculosxUsuario.rdlc" />
+    <EmbeddedResource Include="Reports\TurnosxEmpleado.rdlc" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="DotNetEnv" Version="3.2.0" />
+    <PackageReference Include="FontAwesome.Sharp" Version="6.6.0" />
+    <PackageReference Include="ReportViewerCore.WinForms" Version="15.1.33" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Services\Services.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="ViewReports\UsuariosViewReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ViewReports\EmpleadosViewReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ViewReports\VehiculosAgrupadoPorUsuarioViewReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ViewReports\TurnosAgrupadoPorEmpleadoViewReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="DataSets\Gestoria.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Gestoria.Designer.cs</LastGenOutput>
+    </None>
   </ItemGroup>
 
 </Project>

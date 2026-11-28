@@ -1,4 +1,5 @@
-﻿using Desktop.Views;
+﻿using Desktop.ViewReports;
+using Desktop.Views;
 
 namespace Desktop
 {
@@ -17,43 +18,99 @@ namespace Desktop
         private void SubMenuUsuariosApi_Click(object sender, EventArgs e)
         {
             UsuariosApiView usuariosApiView = new();
-            usuariosApiView.ShowDialog();
+            usuariosApiView.MdiParent = this;
+            usuariosApiView.WindowState = FormWindowState.Maximized;
+            usuariosApiView.Show();
         }
 
         private void SubMenuEmpleadosApi_Click(object sender, EventArgs e)
         {
             EmpleadosApiView empleadosApiView = new();
-            empleadosApiView.ShowDialog();
+            empleadosApiView.MdiParent = this;
+            empleadosApiView.WindowState = FormWindowState.Maximized;
+            empleadosApiView.Show();
         }
 
         private void SubMenuVehiculosApi_Click(object sender, EventArgs e)
         {
             VehiculosApiView vehiculosApiView = new();
-            vehiculosApiView.ShowDialog();
+            vehiculosApiView.MdiParent = this;
+            vehiculosApiView.WindowState = FormWindowState.Maximized;
+            vehiculosApiView.Show();
         }
 
         private void SubMenuTramitesApi_Click(object sender, EventArgs e)
         {
             TramitesApiView tramitesApiView = new();
-            tramitesApiView.ShowDialog();
+            tramitesApiView.MdiParent = this;
+            tramitesApiView.WindowState = FormWindowState.Maximized;
+            tramitesApiView.Show();
         }
 
         private void SubMenuUsuariosTramitesApi_Click(object sender, EventArgs e)
         {
             UsuariosTramitesApiView usuariosTramitesApiView = new();
-            usuariosTramitesApiView.ShowDialog();
+            usuariosTramitesApiView.MdiParent = this;
+            usuariosTramitesApiView.WindowState = FormWindowState.Maximized;
+            usuariosTramitesApiView.Show();
         }
 
         private void SubMenuTurnosApi_Click(object sender, EventArgs e)
         {
             TurnosApiView turnosApiView = new();
-            turnosApiView.ShowDialog();
+            turnosApiView.MdiParent = this;
+            turnosApiView.WindowState = FormWindowState.Maximized;
+            turnosApiView.Show();
         }
 
         private void SubMenuPagosApi_Click(object sender, EventArgs e)
         {
             PagosApiView pagosApiView = new();
-            pagosApiView.ShowDialog();
+            pagosApiView.MdiParent = this;
+            pagosApiView.WindowState = FormWindowState.Maximized;
+            pagosApiView.Show();
+        }
+
+        private void SubMenuListadoUsuarios_Click(object sender, EventArgs e)
+        {
+            UsuariosViewReport usuariosViewReport = new();
+            usuariosViewReport.MdiParent = this;
+            usuariosViewReport.WindowState = FormWindowState.Maximized;
+            usuariosViewReport.Show();
+        }
+
+        private void SubMenuListadoEmpleados_Click(object sender, EventArgs e)
+        {
+            EmpleadosViewReport empleadosViewReport = new();
+            empleadosViewReport.MdiParent = this;
+            empleadosViewReport.WindowState = FormWindowState.Maximized;
+            empleadosViewReport.Show();
+        }
+
+        private void SubMenuVehiculosPorUsuario_Click(object sender, EventArgs e)
+        {
+            VehiculosAgrupadoPorUsuarioViewReport vehiculosAgrupadoPorUsuarioViewReport = new();
+            vehiculosAgrupadoPorUsuarioViewReport.MdiParent = this;
+            vehiculosAgrupadoPorUsuarioViewReport.WindowState = FormWindowState.Maximized;
+            vehiculosAgrupadoPorUsuarioViewReport.Show();
+        }
+
+        private void SubMenuTurnosPorEmpleado_Click(object sender, EventArgs e)
+        {
+            TurnosAgrupadoPorEmpleadoViewReport turnosAgrupadoPorEmpleadoViewReport = new();
+            turnosAgrupadoPorEmpleadoViewReport.MdiParent = this;
+            turnosAgrupadoPorEmpleadoViewReport.WindowState = FormWindowState.Maximized;
+            turnosAgrupadoPorEmpleadoViewReport.Show();
+        }
+
+        private void btnToolUsuarios_Click(object sender, EventArgs e)
+        {
+            SubMenuUsuariosApi_Click(sender, e);
+        }
+
+        private void btnToolImprimir_Click(object sender, EventArgs e)
+        {
+            SubMenuListadoUsuarios_Click(sender, e);
         }
     }
 }

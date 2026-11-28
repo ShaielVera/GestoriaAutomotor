@@ -69,7 +69,14 @@ namespace Desktop.Views
                 MessageBox.Show("Error al guardar el empleado");
                 return;
             }
-            MessageBox.Show("Empleado guardado correctamente");
+            if (empleadoModificado == null)
+            {
+                MessageBox.Show("Empleado guardado correctamente");
+            }
+            else
+            {
+                MessageBox.Show("Empleado modificado correctamente");
+            }
             await LoadEmpleados();
             ClearTextBox();
             tabControl1.SelectedTab = tabPageLista;

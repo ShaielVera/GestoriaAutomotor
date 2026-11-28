@@ -97,7 +97,14 @@ namespace Desktop.Views
                 MessageBox.Show("Error al guardar el usuario del trámite");
                 return;
             }
-            MessageBox.Show("Usuario del trámite guardado correctamente");
+            if (usuarioTramiteModificado == null)
+            {
+                MessageBox.Show("Usuario del trámite guardado correctamente");
+            }
+            else
+            {
+                MessageBox.Show("Usuario del trámite modificado correctamente");
+            }
             await LoadUsuariosTramites();
             ClearTextBox();
             tabControl1.SelectedTab = tabPageLista;

@@ -99,7 +99,14 @@ namespace Desktop.Views
                 MessageBox.Show("Error al guardar el turno");
                 return;
             }
-            MessageBox.Show("Turno guardado correctamente");
+            if (turnoModificado == null)
+            {
+                MessageBox.Show("Turno guardado correctamente");
+            }
+            else
+            {
+                MessageBox.Show("Turno modificado correctamente");
+            }
             await LoadTurnos();
             ClearTextBox();
             tabControl1.SelectedTab = tabPageLista;

@@ -1,4 +1,5 @@
 ﻿using Desktop.Services;
+using Desktop.ViewReports;
 using Services.Models;
 using System;
 using System.Collections.Generic;
@@ -68,7 +69,14 @@ namespace Desktop.Views
                 MessageBox.Show("Error al guardar el usuario");
                 return;
             }
-            MessageBox.Show("Usuario guardado correctamente");
+            if (usuarioModificado == null)
+            {
+                MessageBox.Show("Usuario guardado correctamente");
+            }
+            else
+            {
+                MessageBox.Show("Usuario modificado correctamente");
+            }
             await LoadUsuarios();
             ClearTextBox();
             tabControl1.SelectedTab = tabPageLista;
@@ -222,6 +230,14 @@ namespace Desktop.Views
             {
                 MessageBox.Show("Seleccione un usuario para restaurar");
             }
+        }
+
+        private void btnImprimir_Click(object sender, EventArgs e)
+        {
+            //abrir el formulario de reportes
+            var frmReporteUsuarios = new UsuariosViewReport(dataGridUsuarios.DataSource as List<Usuario>);
+            frmReporteUsuarios.MdiParent = this.MdiParent;
+            frmReporteUsuarios.Show();
         }
     }
 }

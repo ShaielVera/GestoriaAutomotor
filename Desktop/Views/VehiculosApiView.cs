@@ -85,7 +85,14 @@ namespace Desktop.Views
                 MessageBox.Show("Error al guardar el vehículo");
                 return;
             }
-            MessageBox.Show("Vehículo guardado correctamente");
+            if (vehiculoModificado == null)
+            {
+                MessageBox.Show("Vehículo guardado correctamente");
+            }
+            else
+            {
+                MessageBox.Show("Vehículo modificado correctamente");
+            }
             await LoadVehiculos();
             ClearTextBox();
             tabControl1.SelectedTab = tabPageLista;

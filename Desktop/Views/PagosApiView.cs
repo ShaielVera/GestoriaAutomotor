@@ -84,7 +84,14 @@ namespace Desktop.Views
                 MessageBox.Show("Error al guardar el pago");
                 return;
             }
-            MessageBox.Show("Pago guardado correctamente");
+            if (pagoModificado == null)
+            {
+                MessageBox.Show("Pago guardado correctamente");
+            }
+            else
+            {
+                MessageBox.Show("Pago modificado correctamente");
+            }
             await LoadPagos();
             ClearTextBox();
             tabControl1.SelectedTab = tabPageLista;
