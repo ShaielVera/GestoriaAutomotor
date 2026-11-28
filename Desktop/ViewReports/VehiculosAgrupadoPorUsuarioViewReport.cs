@@ -19,7 +19,7 @@ namespace Desktop.ViewReports
         VehiculosApiService _vehiculosService = new VehiculosApiService();
         List<Vehiculo>? listadoVehiculos;
 
-        public VehiculosAgrupadoPorUsuarioViewReport() //Sin recepción de parámetros, para mostrar todos los vehiculos
+        public VehiculosAgrupadoPorUsuarioViewReport() //Sin recepción de parámetros, para mostrar todos los registros
         {
             InitializeComponent();
             _report = new ReportViewer();
@@ -27,7 +27,7 @@ namespace Desktop.ViewReports
             this.Controls.Add(_report);
         }
 
-        public VehiculosAgrupadoPorUsuarioViewReport(List<Vehiculo>? vehiculos) //Con recepción de parámetros, para mostrar un listado filtrado de vehiculos
+        public VehiculosAgrupadoPorUsuarioViewReport(List<Vehiculo>? vehiculos) //Con recepción de parámetros, para mostrar el listado filtrado de la grilla
         {
             InitializeComponent();
             _report = new ReportViewer();
@@ -42,17 +42,19 @@ namespace Desktop.ViewReports
 
             var vehiculos = listadoVehiculos ?? await _vehiculosService.GetAllAsync();
 
-            var listaVehiculos = vehiculos?.Select(v => new
+            var listaVehiculos = vehiculos?.OrderBy(v => v.Usuario?.Apellido)
+                .ThenBy(v => v.Usuario?.Nombre)
+                .ThenBy(v => v.Patente)
+                .Select(v => new
             {
                 v.Id,
                 Usuario = v.Usuario?.Apellido + " " + v.Usuario?.Nombre,
                 v.Patente,
                 v.Marca,
                 v.Modelo,
+                v.Tipo,
                 Anio = v.Anio.ToString()
-            }).OrderBy(v => v.Usuario)
-              .ThenBy(v => v.Patente)
-              .ToList();
+            }).ToList();
 
             _report.LocalReport.DataSources.Add(new ReportDataSource("DSVehiculos", listaVehiculos));
             _report.SetDisplayMode(DisplayMode.PrintLayout);

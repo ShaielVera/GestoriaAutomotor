@@ -1,4 +1,5 @@
 ﻿using Desktop.Services;
+using Desktop.ViewReports;
 using Services.Models;
 using System;
 using System.Collections.Generic;
@@ -80,7 +81,6 @@ namespace Desktop.Views
             {
                 Fecha = DateOnly.FromDateTime(dtpFecha.Value),
                 Hora = TimeOnly.FromDateTime(dtpHora.Value),
-                Estado = comboEstado.Text,
                 TramiteId = comboTramites.SelectedValue != null ? (int)comboTramites.SelectedValue : 0,
                 EmpleadoId = comboEmpleados.SelectedValue != null ? (int)comboEmpleados.SelectedValue : 0
             };
@@ -118,7 +118,6 @@ namespace Desktop.Views
         {
             dtpFecha.Value = DateTime.Today;
             dtpHora.Value = DateTime.Now;
-            comboEstado.SelectedIndex = -1;
             comboTramites.SelectedIndex = -1;
             comboEmpleados.SelectedIndex = -1;
         }
@@ -147,7 +146,6 @@ namespace Desktop.Views
             //llenamos los campos del formulario con los datos de turno seleccionado
             dtpFecha.Value = turnoModificado.Fecha.ToDateTime(TimeOnly.MinValue);
             dtpHora.Value = DateTime.Today.Add(turnoModificado.Hora.ToTimeSpan());
-            comboEstado.SelectedItem = turnoModificado.Estado;
             if (turnoModificado.TramiteId != 0)
                 comboTramites.SelectedValue = turnoModificado.TramiteId;
             if (turnoModificado.EmpleadoId != 0)
@@ -270,6 +268,15 @@ namespace Desktop.Views
             {
                 MessageBox.Show("Seleccione un turno para restaurar");
             }
+        }
+
+        private void btnImprimir_Click(object sender, EventArgs e)
+        {
+            //abrir el formulario de reportes
+            var frmReporte = new TurnosAgrupadoPorEmpleadoViewReport(dataGridTurnos.DataSource as List<Turno>);
+            frmReporte.MdiParent = this.MdiParent;
+            frmReporte.WindowState = FormWindowState.Maximized;
+            frmReporte.Show();
         }
     }
 }

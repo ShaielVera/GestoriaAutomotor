@@ -37,6 +37,7 @@
             btnModificar = new FontAwesome.Sharp.IconButton();
             btnNuevo = new FontAwesome.Sharp.IconButton();
             btnBuscar = new FontAwesome.Sharp.IconButton();
+            btnImprimir = new FontAwesome.Sharp.IconButton();
             txtBusqueda = new TextBox();
             label2 = new Label();
             dataGridVehiculos = new DataGridView();
@@ -48,7 +49,7 @@
             label5 = new Label();
             txtModelo = new TextBox();
             label6 = new Label();
-            comboTipo = new ComboBox();
+            txtTipo = new TextBox();
             label7 = new Label();
             numAnio = new NumericUpDown();
             label8 = new Label();
@@ -92,6 +93,7 @@
             tabPageLista.Controls.Add(btnEliminar);
             tabPageLista.Controls.Add(btnModificar);
             tabPageLista.Controls.Add(btnNuevo);
+            tabPageLista.Controls.Add(btnImprimir);
             tabPageLista.Controls.Add(btnBuscar);
             tabPageLista.Controls.Add(txtBusqueda);
             tabPageLista.Controls.Add(label2);
@@ -177,6 +179,21 @@
             btnNuevo.UseVisualStyleBackColor = true;
             btnNuevo.Click += btnNuevo_Click;
             // 
+            // btnImprimir
+            // 
+            btnImprimir.IconChar = FontAwesome.Sharp.IconChar.None;
+            btnImprimir.IconColor = Color.Black;
+            btnImprimir.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnImprimir.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnImprimir.Location = new Point(552, 40);
+            btnImprimir.Margin = new Padding(2);
+            btnImprimir.Name = "btnImprimir";
+            btnImprimir.Size = new Size(95, 22);
+            btnImprimir.TabIndex = 20;
+            btnImprimir.Text = "Imprimir";
+            btnImprimir.UseVisualStyleBackColor = true;
+            btnImprimir.Click += btnImprimir_Click;
+            // 
             // btnBuscar
             // 
             btnBuscar.IconChar = FontAwesome.Sharp.IconChar.None;
@@ -238,7 +255,7 @@
             tabPageAgregarEditar.Controls.Add(label5);
             tabPageAgregarEditar.Controls.Add(txtModelo);
             tabPageAgregarEditar.Controls.Add(label6);
-            tabPageAgregarEditar.Controls.Add(comboTipo);
+            tabPageAgregarEditar.Controls.Add(txtTipo);
             tabPageAgregarEditar.Controls.Add(label7);
             tabPageAgregarEditar.Controls.Add(numAnio);
             tabPageAgregarEditar.Controls.Add(label8);
@@ -318,16 +335,13 @@
             label6.TabIndex = 16;
             label6.Text = "Tipo:";
             // 
-            // comboTipo
+            // txtTipo
             // 
-            comboTipo.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboTipo.FormattingEnabled = true;
-            comboTipo.Items.AddRange(new object[] { "Auto", "Motocicleta", "Cuatriciclo" });
-            comboTipo.Location = new Point(146, 169);
-            comboTipo.Margin = new Padding(2);
-            comboTipo.Name = "comboTipo";
-            comboTipo.Size = new Size(334, 23);
-            comboTipo.TabIndex = 17;
+            txtTipo.Location = new Point(146, 169);
+            txtTipo.Margin = new Padding(2);
+            txtTipo.Name = "txtTipo";
+            txtTipo.Size = new Size(334, 23);
+            txtTipo.TabIndex = 17;
             // 
             // label7
             // 
@@ -428,6 +442,7 @@
         private TabPage tabPageAgregarEditar;
         private DataGridView dataGridVehiculos;
         private FontAwesome.Sharp.IconButton btnBuscar;
+        private FontAwesome.Sharp.IconButton btnImprimir;
         private TextBox txtBusqueda;
         private Label label2;
         private FontAwesome.Sharp.IconButton btnCancelar;
@@ -439,7 +454,7 @@
         private Label label5;
         private TextBox txtModelo;
         private Label label6;
-        private ComboBox comboTipo;
+        private TextBox txtTipo;
         private Label label7;
         private NumericUpDown numAnio;
         private Label label8;

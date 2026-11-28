@@ -237,6 +237,7 @@ namespace Desktop.Views
             //abrir el formulario de reportes
             var frmReporteUsuarios = new UsuariosViewReport(dataGridUsuarios.DataSource as List<Usuario>);
             frmReporteUsuarios.MdiParent = this.MdiParent;
+            frmReporteUsuarios.WindowState = FormWindowState.Maximized;
             frmReporteUsuarios.Show();
         }
     }

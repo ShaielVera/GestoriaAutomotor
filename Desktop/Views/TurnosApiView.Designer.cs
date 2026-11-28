@@ -37,6 +37,7 @@
             btnModificar = new FontAwesome.Sharp.IconButton();
             btnNuevo = new FontAwesome.Sharp.IconButton();
             btnBuscar = new FontAwesome.Sharp.IconButton();
+            btnImprimir = new FontAwesome.Sharp.IconButton();
             txtBusqueda = new TextBox();
             label2 = new Label();
             dataGridTurnos = new DataGridView();
@@ -45,8 +46,6 @@
             dtpFecha = new DateTimePicker();
             label4 = new Label();
             dtpHora = new DateTimePicker();
-            label5 = new Label();
-            comboEstado = new ComboBox();
             label6 = new Label();
             comboTramites = new ComboBox();
             label7 = new Label();
@@ -89,6 +88,7 @@
             tabPageLista.Controls.Add(btnEliminar);
             tabPageLista.Controls.Add(btnModificar);
             tabPageLista.Controls.Add(btnNuevo);
+            tabPageLista.Controls.Add(btnImprimir);
             tabPageLista.Controls.Add(btnBuscar);
             tabPageLista.Controls.Add(txtBusqueda);
             tabPageLista.Controls.Add(label2);
@@ -174,6 +174,21 @@
             btnNuevo.UseVisualStyleBackColor = true;
             btnNuevo.Click += btnNuevo_Click;
             // 
+            // btnImprimir
+            // 
+            btnImprimir.IconChar = FontAwesome.Sharp.IconChar.None;
+            btnImprimir.IconColor = Color.Black;
+            btnImprimir.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnImprimir.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnImprimir.Location = new Point(552, 40);
+            btnImprimir.Margin = new Padding(2);
+            btnImprimir.Name = "btnImprimir";
+            btnImprimir.Size = new Size(95, 22);
+            btnImprimir.TabIndex = 20;
+            btnImprimir.Text = "Imprimir";
+            btnImprimir.UseVisualStyleBackColor = true;
+            btnImprimir.Click += btnImprimir_Click;
+            // 
             // btnBuscar
             // 
             btnBuscar.IconChar = FontAwesome.Sharp.IconChar.None;
@@ -232,8 +247,6 @@
             tabPageAgregarEditar.Controls.Add(dtpFecha);
             tabPageAgregarEditar.Controls.Add(label4);
             tabPageAgregarEditar.Controls.Add(dtpHora);
-            tabPageAgregarEditar.Controls.Add(label5);
-            tabPageAgregarEditar.Controls.Add(comboEstado);
             tabPageAgregarEditar.Controls.Add(label6);
             tabPageAgregarEditar.Controls.Add(comboTramites);
             tabPageAgregarEditar.Controls.Add(label7);
@@ -288,31 +301,10 @@
             dtpHora.Size = new Size(334, 23);
             dtpHora.TabIndex = 13;
             // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Location = new Point(47, 127);
-            label5.Margin = new Padding(2, 0, 2, 0);
-            label5.Name = "label5";
-            label5.Size = new Size(54, 15);
-            label5.TabIndex = 14;
-            label5.Text = "Estado:";
-            // 
-            // comboEstado
-            // 
-            comboEstado.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboEstado.FormattingEnabled = true;
-            comboEstado.Items.AddRange(new object[] { "Pendiente", "Confirmado", "Atendido", "Cancelado" });
-            comboEstado.Location = new Point(146, 124);
-            comboEstado.Margin = new Padding(2);
-            comboEstado.Name = "comboEstado";
-            comboEstado.Size = new Size(334, 23);
-            comboEstado.TabIndex = 15;
-            // 
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(47, 172);
+            label6.Location = new Point(47, 127);
             label6.Margin = new Padding(2, 0, 2, 0);
             label6.Name = "label6";
             label6.Size = new Size(54, 15);
@@ -323,7 +315,7 @@
             // 
             comboTramites.DropDownStyle = ComboBoxStyle.DropDownList;
             comboTramites.FormattingEnabled = true;
-            comboTramites.Location = new Point(146, 169);
+            comboTramites.Location = new Point(146, 124);
             comboTramites.Margin = new Padding(2);
             comboTramites.Name = "comboTramites";
             comboTramites.Size = new Size(334, 23);
@@ -332,7 +324,7 @@
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new Point(47, 217);
+            label7.Location = new Point(47, 172);
             label7.Margin = new Padding(2, 0, 2, 0);
             label7.Name = "label7";
             label7.Size = new Size(54, 15);
@@ -343,7 +335,7 @@
             // 
             comboEmpleados.DropDownStyle = ComboBoxStyle.DropDownList;
             comboEmpleados.FormattingEnabled = true;
-            comboEmpleados.Location = new Point(146, 214);
+            comboEmpleados.Location = new Point(146, 169);
             comboEmpleados.Margin = new Padding(2);
             comboEmpleados.Name = "comboEmpleados";
             comboEmpleados.Size = new Size(334, 23);
@@ -406,6 +398,7 @@
         private TabPage tabPageAgregarEditar;
         private DataGridView dataGridTurnos;
         private FontAwesome.Sharp.IconButton btnBuscar;
+        private FontAwesome.Sharp.IconButton btnImprimir;
         private TextBox txtBusqueda;
         private Label label2;
         private FontAwesome.Sharp.IconButton btnCancelar;
@@ -414,8 +407,6 @@
         private DateTimePicker dtpFecha;
         private Label label4;
         private DateTimePicker dtpHora;
-        private Label label5;
-        private ComboBox comboEstado;
         private Label label6;
         private ComboBox comboTramites;
         private Label label7;

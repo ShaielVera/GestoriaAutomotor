@@ -1,4 +1,5 @@
 ﻿using Desktop.Services;
+using Desktop.ViewReports;
 using Services.Models;
 using System;
 using System.Collections.Generic;
@@ -63,7 +64,7 @@ namespace Desktop.Views
             Tramite tramite = new Tramite
             {
                 TipoTramite = txtTipoTramite.Text,
-                Estado = comboEstado.Text,
+                Estado = txtEstado.Text,
                 VehiculoId = comboVehiculos.SelectedValue != null ? (int)comboVehiculos.SelectedValue : 0
             };
             bool tramiteGuardado;
@@ -99,7 +100,7 @@ namespace Desktop.Views
         private void ClearTextBox()
         {
             txtTipoTramite.Text = "";
-            comboEstado.SelectedIndex = -1;
+            txtEstado.Clear();
             comboVehiculos.SelectedIndex = -1;
         }
 
@@ -126,7 +127,7 @@ namespace Desktop.Views
             tramiteModificado = (Tramite)dataGridTramites.CurrentRow.DataBoundItem;
             //llenamos los campos del formulario con los datos de trámite seleccionado
             txtTipoTramite.Text = tramiteModificado.TipoTramite;
-            comboEstado.SelectedItem = tramiteModificado.Estado;
+            txtEstado.Text = tramiteModificado.Estado;
             if (tramiteModificado.VehiculoId != 0)
                 comboVehiculos.SelectedValue = tramiteModificado.VehiculoId;
             //cambiamos a la pestaña de agregar/editar
@@ -244,6 +245,15 @@ namespace Desktop.Views
             {
                 MessageBox.Show("Seleccione un trámite para restaurar");
             }
+        }
+
+        private void btnImprimir_Click(object sender, EventArgs e)
+        {
+            //abrir el formulario de reportes
+            var frmReporte = new TramitesViewReport(dataGridTramites.DataSource as List<Tramite>);
+            frmReporte.MdiParent = this.MdiParent;
+            frmReporte.WindowState = FormWindowState.Maximized;
+            frmReporte.Show();
         }
     }
 }

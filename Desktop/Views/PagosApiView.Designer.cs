@@ -37,6 +37,7 @@
             btnModificar = new FontAwesome.Sharp.IconButton();
             btnNuevo = new FontAwesome.Sharp.IconButton();
             btnBuscar = new FontAwesome.Sharp.IconButton();
+            btnImprimir = new FontAwesome.Sharp.IconButton();
             txtBusqueda = new TextBox();
             label2 = new Label();
             dataGridPagos = new DataGridView();
@@ -44,11 +45,11 @@
             label3 = new Label();
             numMonto = new NumericUpDown();
             label4 = new Label();
-            comboMetodoPago = new ComboBox();
+            txtMetodoPago = new TextBox();
             label5 = new Label();
             dtpFechaPago = new DateTimePicker();
             label6 = new Label();
-            comboEstadoPago = new ComboBox();
+            txtEstadoPago = new TextBox();
             label7 = new Label();
             comboTurnos = new ComboBox();
             btnCancelar = new FontAwesome.Sharp.IconButton();
@@ -90,6 +91,7 @@
             tabPageLista.Controls.Add(btnEliminar);
             tabPageLista.Controls.Add(btnModificar);
             tabPageLista.Controls.Add(btnNuevo);
+            tabPageLista.Controls.Add(btnImprimir);
             tabPageLista.Controls.Add(btnBuscar);
             tabPageLista.Controls.Add(txtBusqueda);
             tabPageLista.Controls.Add(label2);
@@ -175,6 +177,21 @@
             btnNuevo.UseVisualStyleBackColor = true;
             btnNuevo.Click += btnNuevo_Click;
             // 
+            // btnImprimir
+            // 
+            btnImprimir.IconChar = FontAwesome.Sharp.IconChar.None;
+            btnImprimir.IconColor = Color.Black;
+            btnImprimir.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnImprimir.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnImprimir.Location = new Point(552, 40);
+            btnImprimir.Margin = new Padding(2);
+            btnImprimir.Name = "btnImprimir";
+            btnImprimir.Size = new Size(95, 22);
+            btnImprimir.TabIndex = 20;
+            btnImprimir.Text = "Imprimir";
+            btnImprimir.UseVisualStyleBackColor = true;
+            btnImprimir.Click += btnImprimir_Click;
+            // 
             // btnBuscar
             // 
             btnBuscar.IconChar = FontAwesome.Sharp.IconChar.None;
@@ -232,11 +249,11 @@
             tabPageAgregarEditar.Controls.Add(label3);
             tabPageAgregarEditar.Controls.Add(numMonto);
             tabPageAgregarEditar.Controls.Add(label4);
-            tabPageAgregarEditar.Controls.Add(comboMetodoPago);
+            tabPageAgregarEditar.Controls.Add(txtMetodoPago);
             tabPageAgregarEditar.Controls.Add(label5);
             tabPageAgregarEditar.Controls.Add(dtpFechaPago);
             tabPageAgregarEditar.Controls.Add(label6);
-            tabPageAgregarEditar.Controls.Add(comboEstadoPago);
+            tabPageAgregarEditar.Controls.Add(txtEstadoPago);
             tabPageAgregarEditar.Controls.Add(label7);
             tabPageAgregarEditar.Controls.Add(comboTurnos);
             tabPageAgregarEditar.Controls.Add(btnCancelar);
@@ -281,16 +298,13 @@
             label4.TabIndex = 12;
             label4.Text = "Método:";
             // 
-            // comboMetodoPago
+            // txtMetodoPago
             // 
-            comboMetodoPago.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboMetodoPago.FormattingEnabled = true;
-            comboMetodoPago.Items.AddRange(new object[] { "Efectivo", "Transferencia", "Tarjeta de débito", "Tarjeta de crédito" });
-            comboMetodoPago.Location = new Point(146, 79);
-            comboMetodoPago.Margin = new Padding(2);
-            comboMetodoPago.Name = "comboMetodoPago";
-            comboMetodoPago.Size = new Size(334, 23);
-            comboMetodoPago.TabIndex = 13;
+            txtMetodoPago.Location = new Point(146, 79);
+            txtMetodoPago.Margin = new Padding(2);
+            txtMetodoPago.Name = "txtMetodoPago";
+            txtMetodoPago.Size = new Size(334, 23);
+            txtMetodoPago.TabIndex = 13;
             // 
             // label5
             // 
@@ -321,16 +335,13 @@
             label6.TabIndex = 16;
             label6.Text = "Estado:";
             // 
-            // comboEstadoPago
+            // txtEstadoPago
             // 
-            comboEstadoPago.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboEstadoPago.FormattingEnabled = true;
-            comboEstadoPago.Items.AddRange(new object[] { "Pendiente", "Pagado", "Anulado" });
-            comboEstadoPago.Location = new Point(146, 169);
-            comboEstadoPago.Margin = new Padding(2);
-            comboEstadoPago.Name = "comboEstadoPago";
-            comboEstadoPago.Size = new Size(334, 23);
-            comboEstadoPago.TabIndex = 17;
+            txtEstadoPago.Location = new Point(146, 169);
+            txtEstadoPago.Margin = new Padding(2);
+            txtEstadoPago.Name = "txtEstadoPago";
+            txtEstadoPago.Size = new Size(334, 23);
+            txtEstadoPago.TabIndex = 17;
             // 
             // label7
             // 
@@ -410,6 +421,7 @@
         private TabPage tabPageAgregarEditar;
         private DataGridView dataGridPagos;
         private FontAwesome.Sharp.IconButton btnBuscar;
+        private FontAwesome.Sharp.IconButton btnImprimir;
         private TextBox txtBusqueda;
         private Label label2;
         private FontAwesome.Sharp.IconButton btnCancelar;
@@ -417,11 +429,11 @@
         private Label label3;
         private NumericUpDown numMonto;
         private Label label4;
-        private ComboBox comboMetodoPago;
+        private TextBox txtMetodoPago;
         private Label label5;
         private DateTimePicker dtpFechaPago;
         private Label label6;
-        private ComboBox comboEstadoPago;
+        private TextBox txtEstadoPago;
         private Label label7;
         private ComboBox comboTurnos;
         private FontAwesome.Sharp.IconButton btnNuevo;

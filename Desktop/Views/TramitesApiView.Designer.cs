@@ -37,6 +37,7 @@
             btnModificar = new FontAwesome.Sharp.IconButton();
             btnNuevo = new FontAwesome.Sharp.IconButton();
             btnBuscar = new FontAwesome.Sharp.IconButton();
+            btnImprimir = new FontAwesome.Sharp.IconButton();
             txtBusqueda = new TextBox();
             label2 = new Label();
             dataGridTramites = new DataGridView();
@@ -44,7 +45,7 @@
             label3 = new Label();
             txtTipoTramite = new TextBox();
             label4 = new Label();
-            comboEstado = new ComboBox();
+            txtEstado = new TextBox();
             label5 = new Label();
             comboVehiculos = new ComboBox();
             btnCancelar = new FontAwesome.Sharp.IconButton();
@@ -85,6 +86,7 @@
             tabPageLista.Controls.Add(btnEliminar);
             tabPageLista.Controls.Add(btnModificar);
             tabPageLista.Controls.Add(btnNuevo);
+            tabPageLista.Controls.Add(btnImprimir);
             tabPageLista.Controls.Add(btnBuscar);
             tabPageLista.Controls.Add(txtBusqueda);
             tabPageLista.Controls.Add(label2);
@@ -170,6 +172,21 @@
             btnNuevo.UseVisualStyleBackColor = true;
             btnNuevo.Click += btnNuevo_Click;
             // 
+            // btnImprimir
+            // 
+            btnImprimir.IconChar = FontAwesome.Sharp.IconChar.None;
+            btnImprimir.IconColor = Color.Black;
+            btnImprimir.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnImprimir.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnImprimir.Location = new Point(552, 40);
+            btnImprimir.Margin = new Padding(2);
+            btnImprimir.Name = "btnImprimir";
+            btnImprimir.Size = new Size(95, 22);
+            btnImprimir.TabIndex = 20;
+            btnImprimir.Text = "Imprimir";
+            btnImprimir.UseVisualStyleBackColor = true;
+            btnImprimir.Click += btnImprimir_Click;
+            // 
             // btnBuscar
             // 
             btnBuscar.IconChar = FontAwesome.Sharp.IconChar.None;
@@ -227,7 +244,7 @@
             tabPageAgregarEditar.Controls.Add(label3);
             tabPageAgregarEditar.Controls.Add(txtTipoTramite);
             tabPageAgregarEditar.Controls.Add(label4);
-            tabPageAgregarEditar.Controls.Add(comboEstado);
+            tabPageAgregarEditar.Controls.Add(txtEstado);
             tabPageAgregarEditar.Controls.Add(label5);
             tabPageAgregarEditar.Controls.Add(comboVehiculos);
             tabPageAgregarEditar.Controls.Add(btnCancelar);
@@ -269,16 +286,13 @@
             label4.TabIndex = 12;
             label4.Text = "Estado:";
             // 
-            // comboEstado
+            // txtEstado
             // 
-            comboEstado.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboEstado.FormattingEnabled = true;
-            comboEstado.Items.AddRange(new object[] { "Pendiente", "En proceso", "Finalizado" });
-            comboEstado.Location = new Point(146, 79);
-            comboEstado.Margin = new Padding(2);
-            comboEstado.Name = "comboEstado";
-            comboEstado.Size = new Size(334, 23);
-            comboEstado.TabIndex = 13;
+            txtEstado.Location = new Point(146, 79);
+            txtEstado.Margin = new Padding(2);
+            txtEstado.Name = "txtEstado";
+            txtEstado.Size = new Size(334, 23);
+            txtEstado.TabIndex = 13;
             // 
             // label5
             // 
@@ -357,6 +371,7 @@
         private TabPage tabPageAgregarEditar;
         private DataGridView dataGridTramites;
         private FontAwesome.Sharp.IconButton btnBuscar;
+        private FontAwesome.Sharp.IconButton btnImprimir;
         private TextBox txtBusqueda;
         private Label label2;
         private FontAwesome.Sharp.IconButton btnCancelar;
@@ -364,7 +379,7 @@
         private Label label3;
         private TextBox txtTipoTramite;
         private Label label4;
-        private ComboBox comboEstado;
+        private TextBox txtEstado;
         private Label label5;
         private ComboBox comboVehiculos;
         private FontAwesome.Sharp.IconButton btnNuevo;

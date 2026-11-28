@@ -37,6 +37,7 @@
             btnModificar = new FontAwesome.Sharp.IconButton();
             btnNuevo = new FontAwesome.Sharp.IconButton();
             btnBuscar = new FontAwesome.Sharp.IconButton();
+            btnImprimir = new FontAwesome.Sharp.IconButton();
             txtBusqueda = new TextBox();
             label2 = new Label();
             dataGridUsuariosTramites = new DataGridView();
@@ -46,7 +47,7 @@
             label4 = new Label();
             comboTramites = new ComboBox();
             label5 = new Label();
-            comboRolUsuario = new ComboBox();
+            txtRolUsuario = new TextBox();
             btnCancelar = new FontAwesome.Sharp.IconButton();
             btnGuardar = new FontAwesome.Sharp.IconButton();
             tabControl1.SuspendLayout();
@@ -85,6 +86,7 @@
             tabPageLista.Controls.Add(btnEliminar);
             tabPageLista.Controls.Add(btnModificar);
             tabPageLista.Controls.Add(btnNuevo);
+            tabPageLista.Controls.Add(btnImprimir);
             tabPageLista.Controls.Add(btnBuscar);
             tabPageLista.Controls.Add(txtBusqueda);
             tabPageLista.Controls.Add(label2);
@@ -170,6 +172,21 @@
             btnNuevo.UseVisualStyleBackColor = true;
             btnNuevo.Click += btnNuevo_Click;
             // 
+            // btnImprimir
+            // 
+            btnImprimir.IconChar = FontAwesome.Sharp.IconChar.None;
+            btnImprimir.IconColor = Color.Black;
+            btnImprimir.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnImprimir.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnImprimir.Location = new Point(552, 40);
+            btnImprimir.Margin = new Padding(2);
+            btnImprimir.Name = "btnImprimir";
+            btnImprimir.Size = new Size(95, 22);
+            btnImprimir.TabIndex = 20;
+            btnImprimir.Text = "Imprimir";
+            btnImprimir.UseVisualStyleBackColor = true;
+            btnImprimir.Click += btnImprimir_Click;
+            // 
             // btnBuscar
             // 
             btnBuscar.IconChar = FontAwesome.Sharp.IconChar.None;
@@ -229,7 +246,7 @@
             tabPageAgregarEditar.Controls.Add(label4);
             tabPageAgregarEditar.Controls.Add(comboTramites);
             tabPageAgregarEditar.Controls.Add(label5);
-            tabPageAgregarEditar.Controls.Add(comboRolUsuario);
+            tabPageAgregarEditar.Controls.Add(txtRolUsuario);
             tabPageAgregarEditar.Controls.Add(btnCancelar);
             tabPageAgregarEditar.Controls.Add(btnGuardar);
             tabPageAgregarEditar.Location = new Point(4, 24);
@@ -291,16 +308,13 @@
             label5.TabIndex = 14;
             label5.Text = "Rol:";
             // 
-            // comboRolUsuario
+            // txtRolUsuario
             // 
-            comboRolUsuario.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboRolUsuario.FormattingEnabled = true;
-            comboRolUsuario.Items.AddRange(new object[] { "Titular", "Comprador", "Vendedor", "Solicitante" });
-            comboRolUsuario.Location = new Point(146, 124);
-            comboRolUsuario.Margin = new Padding(2);
-            comboRolUsuario.Name = "comboRolUsuario";
-            comboRolUsuario.Size = new Size(334, 23);
-            comboRolUsuario.TabIndex = 15;
+            txtRolUsuario.Location = new Point(146, 124);
+            txtRolUsuario.Margin = new Padding(2);
+            txtRolUsuario.Name = "txtRolUsuario";
+            txtRolUsuario.Size = new Size(334, 23);
+            txtRolUsuario.TabIndex = 15;
             // 
             // btnCancelar
             // 
@@ -359,6 +373,7 @@
         private TabPage tabPageAgregarEditar;
         private DataGridView dataGridUsuariosTramites;
         private FontAwesome.Sharp.IconButton btnBuscar;
+        private FontAwesome.Sharp.IconButton btnImprimir;
         private TextBox txtBusqueda;
         private Label label2;
         private FontAwesome.Sharp.IconButton btnCancelar;
@@ -368,7 +383,7 @@
         private Label label4;
         private ComboBox comboTramites;
         private Label label5;
-        private ComboBox comboRolUsuario;
+        private TextBox txtRolUsuario;
         private FontAwesome.Sharp.IconButton btnNuevo;
         private FontAwesome.Sharp.IconButton btnModificar;
         private FontAwesome.Sharp.IconButton btnEliminar;

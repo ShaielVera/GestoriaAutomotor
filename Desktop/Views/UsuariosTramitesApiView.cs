@@ -1,4 +1,5 @@
 ﻿using Desktop.Services;
+using Desktop.ViewReports;
 using Services.Models;
 using System;
 using System.Collections.Generic;
@@ -80,7 +81,7 @@ namespace Desktop.Views
             {
                 UsuarioId = comboUsuarios.SelectedValue != null ? (int)comboUsuarios.SelectedValue : 0,
                 TramiteId = comboTramites.SelectedValue != null ? (int)comboTramites.SelectedValue : 0,
-                RolUsuario = comboRolUsuario.Text
+                RolUsuario = txtRolUsuario.Text
             };
             bool usuarioTramiteGuardado;
             if (usuarioTramiteModificado == null)
@@ -116,7 +117,7 @@ namespace Desktop.Views
         {
             comboUsuarios.SelectedIndex = -1;
             comboTramites.SelectedIndex = -1;
-            comboRolUsuario.SelectedIndex = -1;
+            txtRolUsuario.Clear();
         }
 
         private void btnNuevo_Click(object sender, EventArgs e)
@@ -145,7 +146,7 @@ namespace Desktop.Views
                 comboUsuarios.SelectedValue = usuarioTramiteModificado.UsuarioId;
             if (usuarioTramiteModificado.TramiteId != 0)
                 comboTramites.SelectedValue = usuarioTramiteModificado.TramiteId;
-            comboRolUsuario.SelectedItem = usuarioTramiteModificado.RolUsuario;
+            txtRolUsuario.Text = usuarioTramiteModificado.RolUsuario;
             //cambiamos a la pestaña de agregar/editar
             tabControl1.SelectedTab = tabPageAgregarEditar;
         }
@@ -193,7 +194,7 @@ namespace Desktop.Views
 
             var usuarioTramiteAEliminar = (UsuarioTramite)dataGridUsuariosTramites.CurrentRow.DataBoundItem;
             //preguntamos si está seguro de eliminar el usuario del trámite
-            var result = MessageBox.Show($"¿Está seguro de eliminar al usuario del trámite {usuarioTramiteAEliminar.Usuario} ({usuarioTramiteAEliminar.RolUsuario})?", "Confirmar eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            var result = MessageBox.Show($"¿Está seguro de eliminar al usuario {usuarioTramiteAEliminar.Usuario} del trámite {usuarioTramiteAEliminar.Tramite} ({usuarioTramiteAEliminar.RolUsuario})?", "Confirmar eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
             if (result == DialogResult.Yes)
             {
                 //eliminamos el usuario del trámite
@@ -243,7 +244,7 @@ namespace Desktop.Views
             {
                 var usuarioTramiteARestaurar = (UsuarioTramite)dataGridUsuariosTramites.CurrentRow.DataBoundItem;
                 //preguntamos si está seguro de restaurar el usuario del trámite
-                var result = MessageBox.Show($"¿Está seguro de restaurar al usuario del trámite {usuarioTramiteARestaurar.Usuario} ({usuarioTramiteARestaurar.RolUsuario})?", "Confirmar restauración", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                var result = MessageBox.Show($"¿Está seguro de restaurar al usuario {usuarioTramiteARestaurar.Usuario} del trámite {usuarioTramiteARestaurar.Tramite} ({usuarioTramiteARestaurar.RolUsuario})?", "Confirmar restauración", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
                 if (result == DialogResult.Yes)
                 {
                     //restauramos el usuario del trámite
@@ -264,6 +265,15 @@ namespace Desktop.Views
             {
                 MessageBox.Show("Seleccione un usuario del trámite para restaurar");
             }
+        }
+
+        private void btnImprimir_Click(object sender, EventArgs e)
+        {
+            //abrir el formulario de reportes
+            var frmReporte = new UsuariosTramitesViewReport(dataGridUsuariosTramites.DataSource as List<UsuarioTramite>);
+            frmReporte.MdiParent = this.MdiParent;
+            frmReporte.WindowState = FormWindowState.Maximized;
+            frmReporte.Show();
         }
     }
 }

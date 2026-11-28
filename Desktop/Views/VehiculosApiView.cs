@@ -1,4 +1,5 @@
 ﻿using Desktop.Services;
+using Desktop.ViewReports;
 using Services.Models;
 using System;
 using System.Collections.Generic;
@@ -66,7 +67,7 @@ namespace Desktop.Views
                 Patente = txtPatente.Text,
                 Marca = txtMarca.Text,
                 Modelo = txtModelo.Text,
-                Tipo = comboTipo.Text,
+                Tipo = txtTipo.Text,
                 Anio = (int)numAnio.Value,
                 UsuarioId = comboUsuarios.SelectedValue != null ? (int)comboUsuarios.SelectedValue : 0
             };
@@ -105,7 +106,7 @@ namespace Desktop.Views
             txtPatente.Clear();
             txtMarca.Clear();
             txtModelo.Clear();
-            comboTipo.SelectedIndex = -1;
+            txtTipo.Clear();
             numAnio.Value = 2020;
             comboUsuarios.SelectedIndex = -1;
         }
@@ -135,7 +136,7 @@ namespace Desktop.Views
             txtPatente.Text = vehiculoModificado.Patente;
             txtMarca.Text = vehiculoModificado.Marca;
             txtModelo.Text = vehiculoModificado.Modelo;
-            comboTipo.SelectedItem = vehiculoModificado.Tipo;
+            txtTipo.Text = vehiculoModificado.Tipo;
             numAnio.Value = vehiculoModificado.Anio;
             if (vehiculoModificado.UsuarioId != 0)
                 comboUsuarios.SelectedValue = vehiculoModificado.UsuarioId;
@@ -254,6 +255,15 @@ namespace Desktop.Views
             {
                 MessageBox.Show("Seleccione un vehículo para restaurar");
             }
+        }
+
+        private void btnImprimir_Click(object sender, EventArgs e)
+        {
+            //abrir el formulario de reportes
+            var frmReporte = new VehiculosAgrupadoPorUsuarioViewReport(dataGridVehiculos.DataSource as List<Vehiculo>);
+            frmReporte.MdiParent = this.MdiParent;
+            frmReporte.WindowState = FormWindowState.Maximized;
+            frmReporte.Show();
         }
     }
 }

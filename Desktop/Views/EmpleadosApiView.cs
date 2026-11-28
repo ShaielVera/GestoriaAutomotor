@@ -1,4 +1,5 @@
 ﻿using Desktop.Services;
+using Desktop.ViewReports;
 using Services.Models;
 using System;
 using System.Collections.Generic;
@@ -230,6 +231,15 @@ namespace Desktop.Views
             {
                 MessageBox.Show("Seleccione un empleado para restaurar");
             }
+        }
+
+        private void btnImprimir_Click(object sender, EventArgs e)
+        {
+            //abrir el formulario de reportes
+            var frmReporte = new EmpleadosViewReport(dataGridEmpleados.DataSource as List<Empleado>);
+            frmReporte.MdiParent = this.MdiParent;
+            frmReporte.WindowState = FormWindowState.Maximized;
+            frmReporte.Show();
         }
     }
 }

@@ -19,7 +19,7 @@ namespace Desktop.ViewReports
         UsuariosApiService _usuariosService = new UsuariosApiService();
         List<Usuario>? listadoUsuarios;
 
-        public UsuariosViewReport() //Sin recepción de parámetros, para mostrar todos los usuarios
+        public UsuariosViewReport() //Sin recepción de parámetros, para mostrar todos los registros
         {
             InitializeComponent();
             _report = new ReportViewer();
@@ -27,7 +27,7 @@ namespace Desktop.ViewReports
             this.Controls.Add(_report);
         }
 
-        public UsuariosViewReport(List<Usuario>? usuarios) //Con recepción de parámetros, para mostrar un listado filtrado de usuarios
+        public UsuariosViewReport(List<Usuario>? usuarios) //Con recepción de parámetros, para mostrar el listado filtrado de la grilla
         {
             InitializeComponent();
             _report = new ReportViewer();
@@ -42,7 +42,9 @@ namespace Desktop.ViewReports
 
             var usuarios = listadoUsuarios ?? await _usuariosService.GetAllAsync();
 
-            var listaUsuarios = usuarios?.Select(u => new
+            var listaUsuarios = usuarios?.OrderBy(u => u.Apellido)
+                .ThenBy(u => u.Nombre)
+                .Select(u => new
             {
                 u.Id,
                 u.Nombre,

@@ -11,6 +11,9 @@
   <ItemGroup>
     <None Remove=".env" />
     <None Remove="Reports\Usuarios.rdlc" />
+    <None Remove="Reports\Pagos.rdlc" />
+    <None Remove="Reports\UsuariosxTramite.rdlc" />
+    <None Remove="Reports\Tramites.rdlc" />
     <None Remove="Reports\Empleados.rdlc" />
     <None Remove="Reports\VehiculosxUsuario.rdlc" />
     <None Remove="Reports\TurnosxEmpleado.rdlc" />
@@ -18,6 +21,9 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Reports\Usuarios.rdlc" />
+    <EmbeddedResource Include="Reports\Pagos.rdlc" />
+    <EmbeddedResource Include="Reports\UsuariosxTramite.rdlc" />
+    <EmbeddedResource Include="Reports\Tramites.rdlc" />
     <EmbeddedResource Include="Reports\Empleados.rdlc" />
     <EmbeddedResource Include="Reports\VehiculosxUsuario.rdlc" />
     <EmbeddedResource Include="Reports\TurnosxEmpleado.rdlc" />
@@ -34,6 +40,15 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="ViewReports\TramitesViewReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ViewReports\UsuariosTramitesViewReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ViewReports\PagosViewReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="ViewReports\UsuariosViewReport.cs">
       <SubType>Form</SubType>
     </Compile>

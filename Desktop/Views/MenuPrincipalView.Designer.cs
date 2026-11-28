@@ -42,6 +42,9 @@
             SubMenuListadoEmpleados = new FontAwesome.Sharp.IconMenuItem();
             SubMenuVehiculosPorUsuario = new FontAwesome.Sharp.IconMenuItem();
             SubMenuTurnosPorEmpleado = new FontAwesome.Sharp.IconMenuItem();
+            SubMenuListadoTramites = new FontAwesome.Sharp.IconMenuItem();
+            SubMenuUsuariosPorTramite = new FontAwesome.Sharp.IconMenuItem();
+            SubMenuListadoPagos = new FontAwesome.Sharp.IconMenuItem();
             iconMenuItem2 = new FontAwesome.Sharp.IconMenuItem();
             SubMenuSalirDelSistema = new FontAwesome.Sharp.IconMenuItem();
             barraDeHerramientas = new ToolStrip();
@@ -144,7 +147,7 @@
             // 
             // iconMenuItem3
             // 
-            iconMenuItem3.DropDownItems.AddRange(new ToolStripItem[] { SubMenuListadoUsuarios, SubMenuListadoEmpleados, SubMenuVehiculosPorUsuario, SubMenuTurnosPorEmpleado });
+            iconMenuItem3.DropDownItems.AddRange(new ToolStripItem[] { SubMenuListadoUsuarios, SubMenuListadoEmpleados, SubMenuVehiculosPorUsuario, SubMenuTurnosPorEmpleado, SubMenuListadoTramites, SubMenuUsuariosPorTramite, SubMenuListadoPagos });
             iconMenuItem3.IconChar = FontAwesome.Sharp.IconChar.Print;
             iconMenuItem3.IconColor = Color.Black;
             iconMenuItem3.IconFont = FontAwesome.Sharp.IconFont.Auto;
@@ -191,6 +194,36 @@
             SubMenuTurnosPorEmpleado.Size = new Size(258, 30);
             SubMenuTurnosPorEmpleado.Text = "Turnos agrupados por Empleado";
             SubMenuTurnosPorEmpleado.Click += SubMenuTurnosPorEmpleado_Click;
+            // 
+            // SubMenuListadoTramites
+            // 
+            SubMenuListadoTramites.IconChar = FontAwesome.Sharp.IconChar.FileAlt;
+            SubMenuListadoTramites.IconColor = Color.Black;
+            SubMenuListadoTramites.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            SubMenuListadoTramites.Name = "SubMenuListadoTramites";
+            SubMenuListadoTramites.Size = new Size(258, 30);
+            SubMenuListadoTramites.Text = "Listado de trámites";
+            SubMenuListadoTramites.Click += SubMenuListadoTramites_Click;
+            // 
+            // SubMenuUsuariosPorTramite
+            // 
+            SubMenuUsuariosPorTramite.IconChar = FontAwesome.Sharp.IconChar.Users;
+            SubMenuUsuariosPorTramite.IconColor = Color.Black;
+            SubMenuUsuariosPorTramite.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            SubMenuUsuariosPorTramite.Name = "SubMenuUsuariosPorTramite";
+            SubMenuUsuariosPorTramite.Size = new Size(258, 30);
+            SubMenuUsuariosPorTramite.Text = "Usuarios agrupados por Trámite";
+            SubMenuUsuariosPorTramite.Click += SubMenuUsuariosPorTramite_Click;
+            // 
+            // SubMenuListadoPagos
+            // 
+            SubMenuListadoPagos.IconChar = FontAwesome.Sharp.IconChar.MoneyBill;
+            SubMenuListadoPagos.IconColor = Color.Black;
+            SubMenuListadoPagos.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            SubMenuListadoPagos.Name = "SubMenuListadoPagos";
+            SubMenuListadoPagos.Size = new Size(258, 30);
+            SubMenuListadoPagos.Text = "Listado de pagos";
+            SubMenuListadoPagos.Click += SubMenuListadoPagos_Click;
             // 
             // iconMenuItem2
             // 
@@ -287,6 +320,9 @@
         private FontAwesome.Sharp.IconMenuItem SubMenuListadoEmpleados;
         private FontAwesome.Sharp.IconMenuItem SubMenuVehiculosPorUsuario;
         private FontAwesome.Sharp.IconMenuItem SubMenuTurnosPorEmpleado;
+        private FontAwesome.Sharp.IconMenuItem SubMenuListadoTramites;
+        private FontAwesome.Sharp.IconMenuItem SubMenuUsuariosPorTramite;
+        private FontAwesome.Sharp.IconMenuItem SubMenuListadoPagos;
         private ToolStrip barraDeHerramientas;
         private FontAwesome.Sharp.IconToolStripButton btnToolUsuarios;
         private FontAwesome.Sharp.IconToolStripButton btnToolImprimir;

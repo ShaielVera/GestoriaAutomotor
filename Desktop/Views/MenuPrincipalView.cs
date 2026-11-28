@@ -103,6 +103,30 @@ namespace Desktop
             turnosAgrupadoPorEmpleadoViewReport.Show();
         }
 
+        private void SubMenuListadoTramites_Click(object sender, EventArgs e)
+        {
+            TramitesViewReport tramitesViewReport = new();
+            tramitesViewReport.MdiParent = this;
+            tramitesViewReport.WindowState = FormWindowState.Maximized;
+            tramitesViewReport.Show();
+        }
+
+        private void SubMenuUsuariosPorTramite_Click(object sender, EventArgs e)
+        {
+            UsuariosTramitesViewReport usuariosTramitesViewReport = new();
+            usuariosTramitesViewReport.MdiParent = this;
+            usuariosTramitesViewReport.WindowState = FormWindowState.Maximized;
+            usuariosTramitesViewReport.Show();
+        }
+
+        private void SubMenuListadoPagos_Click(object sender, EventArgs e)
+        {
+            PagosViewReport pagosViewReport = new();
+            pagosViewReport.MdiParent = this;
+            pagosViewReport.WindowState = FormWindowState.Maximized;
+            pagosViewReport.Show();
+        }
+
         private void btnToolUsuarios_Click(object sender, EventArgs e)
         {
             SubMenuUsuariosApi_Click(sender, e);

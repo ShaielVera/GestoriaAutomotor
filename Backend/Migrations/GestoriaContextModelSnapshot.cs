@@ -167,10 +167,6 @@ namespace Backend.Migrations
                     b.Property<int>("EmpleadoId")
                         .HasColumnType("integer");
 
-                    b.Property<string>("Estado")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<DateOnly>("Fecha")
                         .HasColumnType("date");
 

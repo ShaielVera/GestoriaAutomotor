@@ -19,7 +19,7 @@ namespace Desktop.ViewReports
         TurnosApiService _turnosService = new TurnosApiService();
         List<Turno>? listadoTurnos;
 
-        public TurnosAgrupadoPorEmpleadoViewReport() //Sin recepción de parámetros, para mostrar todos los turnos
+        public TurnosAgrupadoPorEmpleadoViewReport() //Sin recepción de parámetros, para mostrar todos los registros
         {
             InitializeComponent();
             _report = new ReportViewer();
@@ -27,7 +27,7 @@ namespace Desktop.ViewReports
             this.Controls.Add(_report);
         }
 
-        public TurnosAgrupadoPorEmpleadoViewReport(List<Turno>? turnos) //Con recepción de parámetros, para mostrar un listado filtrado de turnos
+        public TurnosAgrupadoPorEmpleadoViewReport(List<Turno>? turnos) //Con recepción de parámetros, para mostrar el listado filtrado de la grilla
         {
             InitializeComponent();
             _report = new ReportViewer();
@@ -42,18 +42,17 @@ namespace Desktop.ViewReports
 
             var turnos = listadoTurnos ?? await _turnosService.GetAllAsync();
 
-            var listaTurnos = turnos?.Select(t => new
+            var listaTurnos = turnos?.OrderBy(t => t.Empleado?.Apellido)
+                .ThenBy(t => t.Fecha)
+                .ThenBy(t => t.Hora)
+                .Select(t => new
             {
                 t.Id,
                 Empleado = t.Empleado?.Apellido + " " + t.Empleado?.Nombre,
                 Fecha = t.Fecha.ToString("dd/MM/yyyy"),
                 Hora = t.Hora.ToString("HH:mm"),
-                t.Estado,
                 Tramite = t.Tramite?.ToString()
-            }).OrderBy(t => t.Empleado)
-              .ThenBy(t => t.Fecha)
-              .ThenBy(t => t.Hora)
-              .ToList();
+            }).ToList();
 
             _report.LocalReport.DataSources.Add(new ReportDataSource("DSTurnos", listaTurnos));
             _report.SetDisplayMode(DisplayMode.PrintLayout);

@@ -1,4 +1,5 @@
 ﻿using Desktop.Services;
+using Desktop.ViewReports;
 using Services.Models;
 using System;
 using System.Collections.Generic;
@@ -64,9 +65,9 @@ namespace Desktop.Views
             Pago pago = new Pago
             {
                 Monto = numMonto.Value,
-                MetodoPago = comboMetodoPago.Text,
+                MetodoPago = txtMetodoPago.Text,
                 FechaPago = DateOnly.FromDateTime(dtpFechaPago.Value),
-                EstadoPago = comboEstadoPago.Text,
+                EstadoPago = txtEstadoPago.Text,
                 TurnoId = comboTurnos.SelectedValue != null ? (int)comboTurnos.SelectedValue : 0
             };
             bool pagoGuardado;
@@ -102,9 +103,9 @@ namespace Desktop.Views
         private void ClearTextBox()
         {
             numMonto.Value = 0;
-            comboMetodoPago.SelectedIndex = -1;
+            txtMetodoPago.Clear();
             dtpFechaPago.Value = DateTime.Today;
-            comboEstadoPago.SelectedIndex = -1;
+            txtEstadoPago.Clear();
             comboTurnos.SelectedIndex = -1;
         }
 
@@ -131,9 +132,9 @@ namespace Desktop.Views
             pagoModificado = (Pago)dataGridPagos.CurrentRow.DataBoundItem;
             //llenamos los campos del formulario con los datos de pago seleccionado
             numMonto.Value = pagoModificado.Monto;
-            comboMetodoPago.SelectedItem = pagoModificado.MetodoPago;
+            txtMetodoPago.Text = pagoModificado.MetodoPago;
             dtpFechaPago.Value = pagoModificado.FechaPago.ToDateTime(TimeOnly.MinValue);
-            comboEstadoPago.SelectedItem = pagoModificado.EstadoPago;
+            txtEstadoPago.Text = pagoModificado.EstadoPago;
             if (pagoModificado.TurnoId != 0)
                 comboTurnos.SelectedValue = pagoModificado.TurnoId;
             //cambiamos a la pestaña de agregar/editar
@@ -251,6 +252,15 @@ namespace Desktop.Views
             {
                 MessageBox.Show("Seleccione un pago para restaurar");
             }
+        }
+
+        private void btnImprimir_Click(object sender, EventArgs e)
+        {
+            //abrir el formulario de reportes
+            var frmReporte = new PagosViewReport(dataGridPagos.DataSource as List<Pago>);
+            frmReporte.MdiParent = this.MdiParent;
+            frmReporte.WindowState = FormWindowState.Maximized;
+            frmReporte.Show();
         }
     }
 }

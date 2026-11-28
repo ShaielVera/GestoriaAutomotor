@@ -17,8 +17,9 @@ namespace Desktop.ViewReports
     {
         ReportViewer _report;
         EmpleadosApiService _empleadosService = new EmpleadosApiService();
+        List<Empleado>? listadoEmpleados;
 
-        public EmpleadosViewReport() //Sin recepción de parámetros, para mostrar todos los empleados
+        public EmpleadosViewReport() //Sin recepción de parámetros, para mostrar todos los registros
         {
             InitializeComponent();
             _report = new ReportViewer();
@@ -26,17 +27,29 @@ namespace Desktop.ViewReports
             this.Controls.Add(_report);
         }
 
+        public EmpleadosViewReport(List<Empleado>? empleados) //Con recepción de parámetros, para mostrar el listado filtrado de la grilla
+        {
+            InitializeComponent();
+            _report = new ReportViewer();
+            _report.Dock = DockStyle.Fill;
+            this.Controls.Add(_report);
+            listadoEmpleados = empleados;
+        }
+
         private async void EmpleadosViewReport_Load(object sender, EventArgs e)
         {
             _report.LocalReport.ReportEmbeddedResource = "Desktop.Reports.Empleados.rdlc";
 
-            var empleados = await _empleadosService.GetAllAsync();
+            var empleados = listadoEmpleados ?? await _empleadosService.GetAllAsync();
 
-            var listaEmpleados = empleados?.Select(e => new
+            var listaEmpleados = empleados?.OrderBy(e => e.Apellido)
+                .ThenBy(e => e.Nombre)
+                .Select(e => new
             {
                 e.Id,
                 Empleado = e.Apellido + " " + e.Nombre,
-                e.Cargo
+                e.Cargo,
+                e.Telefono
             }).ToList();
 
             _report.LocalReport.DataSources.Add(new ReportDataSource("DSEmpleados", listaEmpleados));
