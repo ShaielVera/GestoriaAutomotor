@@ -121,6 +121,9 @@ namespace Backend.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<DateOnly>("FechaInicio")
+                        .HasColumnType("date");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
@@ -142,6 +145,7 @@ namespace Backend.Migrations
                         {
                             Id = 1,
                             Estado = "Pendiente",
+                            FechaInicio = new DateOnly(2026, 11, 10),
                             IsDeleted = false,
                             TipoTramite = "Transferencia",
                             VehiculoId = 1
@@ -150,6 +154,7 @@ namespace Backend.Migrations
                         {
                             Id = 2,
                             Estado = "En proceso",
+                            FechaInicio = new DateOnly(2026, 11, 10),
                             IsDeleted = false,
                             TipoTramite = "Cambio de radicación",
                             VehiculoId = 2

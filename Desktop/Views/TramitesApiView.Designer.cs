@@ -38,6 +38,7 @@
             btnNuevo = new FontAwesome.Sharp.IconButton();
             btnBuscar = new FontAwesome.Sharp.IconButton();
             btnImprimir = new FontAwesome.Sharp.IconButton();
+            btnFicha = new FontAwesome.Sharp.IconButton();
             txtBusqueda = new TextBox();
             label2 = new Label();
             dataGridTramites = new DataGridView();
@@ -48,6 +49,8 @@
             txtEstado = new TextBox();
             label5 = new Label();
             comboVehiculos = new ComboBox();
+            label6 = new Label();
+            dtpFechaInicio = new DateTimePicker();
             btnCancelar = new FontAwesome.Sharp.IconButton();
             btnGuardar = new FontAwesome.Sharp.IconButton();
             tabControl1.SuspendLayout();
@@ -65,7 +68,7 @@
             label1.Name = "label1";
             label1.Size = new Size(191, 30);
             label1.TabIndex = 0;
-            label1.Text = "Trámites Api View";
+            label1.Text = "Gestión de Trámites";
             // 
             // tabControl1
             // 
@@ -87,6 +90,7 @@
             tabPageLista.Controls.Add(btnModificar);
             tabPageLista.Controls.Add(btnNuevo);
             tabPageLista.Controls.Add(btnImprimir);
+            tabPageLista.Controls.Add(btnFicha);
             tabPageLista.Controls.Add(btnBuscar);
             tabPageLista.Controls.Add(txtBusqueda);
             tabPageLista.Controls.Add(label2);
@@ -171,6 +175,21 @@
             btnNuevo.Text = "Nuevo";
             btnNuevo.UseVisualStyleBackColor = true;
             btnNuevo.Click += btnNuevo_Click;
+            //
+            // btnFicha
+            //
+            btnFicha.IconChar = FontAwesome.Sharp.IconChar.None;
+            btnFicha.IconColor = Color.Black;
+            btnFicha.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnFicha.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnFicha.Location = new Point(552, 66);
+            btnFicha.Margin = new Padding(2);
+            btnFicha.Name = "btnFicha";
+            btnFicha.Size = new Size(95, 22);
+            btnFicha.TabIndex = 21;
+            btnFicha.Text = "Ver ficha";
+            btnFicha.UseVisualStyleBackColor = true;
+            btnFicha.Click += btnFicha_Click;
             // 
             // btnImprimir
             // 
@@ -247,6 +266,8 @@
             tabPageAgregarEditar.Controls.Add(txtEstado);
             tabPageAgregarEditar.Controls.Add(label5);
             tabPageAgregarEditar.Controls.Add(comboVehiculos);
+            tabPageAgregarEditar.Controls.Add(label6);
+            tabPageAgregarEditar.Controls.Add(dtpFechaInicio);
             tabPageAgregarEditar.Controls.Add(btnCancelar);
             tabPageAgregarEditar.Controls.Add(btnGuardar);
             tabPageAgregarEditar.Location = new Point(4, 24);
@@ -313,6 +334,25 @@
             comboVehiculos.Name = "comboVehiculos";
             comboVehiculos.Size = new Size(334, 23);
             comboVehiculos.TabIndex = 15;
+            //
+            // label6
+            //
+            label6.AutoSize = true;
+            label6.Location = new Point(47, 172);
+            label6.Margin = new Padding(2, 0, 2, 0);
+            label6.Name = "label6";
+            label6.Size = new Size(91, 15);
+            label6.TabIndex = 16;
+            label6.Text = "Fecha de inicio:";
+            //
+            // dtpFechaInicio
+            //
+            dtpFechaInicio.Format = DateTimePickerFormat.Short;
+            dtpFechaInicio.Location = new Point(146, 169);
+            dtpFechaInicio.Margin = new Padding(2);
+            dtpFechaInicio.Name = "dtpFechaInicio";
+            dtpFechaInicio.Size = new Size(334, 23);
+            dtpFechaInicio.TabIndex = 17;
             // 
             // btnCancelar
             // 
@@ -352,7 +392,7 @@
             Margin = new Padding(2);
             Name = "TramitesApiView";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Trámites Api View";
+            Text = "Gestión de Trámites";
             tabControl1.ResumeLayout(false);
             tabPageLista.ResumeLayout(false);
             tabPageLista.PerformLayout();
@@ -372,6 +412,7 @@
         private DataGridView dataGridTramites;
         private FontAwesome.Sharp.IconButton btnBuscar;
         private FontAwesome.Sharp.IconButton btnImprimir;
+        private FontAwesome.Sharp.IconButton btnFicha;
         private TextBox txtBusqueda;
         private Label label2;
         private FontAwesome.Sharp.IconButton btnCancelar;
@@ -382,6 +423,8 @@
         private TextBox txtEstado;
         private Label label5;
         private ComboBox comboVehiculos;
+        private Label label6;
+        private DateTimePicker dtpFechaInicio;
         private FontAwesome.Sharp.IconButton btnNuevo;
         private FontAwesome.Sharp.IconButton btnModificar;
         private FontAwesome.Sharp.IconButton btnEliminar;

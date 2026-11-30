@@ -47,6 +47,32 @@ namespace Desktop.Views
 
         private async void btnGuardar_Click(object sender, EventArgs e)
         {
+            //validamos que los datos esten completos antes de guardar
+            if (string.IsNullOrWhiteSpace(txtNombre.Text))
+            {
+                MessageBox.Show("Complete el nombre", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtNombre.Focus();
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(txtApellido.Text))
+            {
+                MessageBox.Show("Complete el apellido", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtApellido.Focus();
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(txtDni.Text))
+            {
+                MessageBox.Show("Complete el DNI", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtDni.Focus();
+                return;
+            }
+            if (!txtDni.Text.All(char.IsDigit))
+            {
+                MessageBox.Show("El DNI solo puede tener números", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtDni.Focus();
+                return;
+            }
+
             Usuario usuario = new Usuario
             {
                 Nombre = txtNombre.Text,

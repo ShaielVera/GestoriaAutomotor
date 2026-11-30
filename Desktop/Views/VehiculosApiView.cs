@@ -62,6 +62,38 @@ namespace Desktop.Views
 
         private async void btnGuardar_Click(object sender, EventArgs e)
         {
+            //validamos que los datos esten completos antes de guardar
+            if (string.IsNullOrWhiteSpace(txtPatente.Text))
+            {
+                MessageBox.Show("Complete la patente", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPatente.Focus();
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(txtMarca.Text))
+            {
+                MessageBox.Show("Complete la marca", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtMarca.Focus();
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(txtModelo.Text))
+            {
+                MessageBox.Show("Complete el modelo", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtModelo.Focus();
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(txtTipo.Text))
+            {
+                MessageBox.Show("Complete el tipo", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtTipo.Focus();
+                return;
+            }
+            if (comboUsuarios.SelectedValue == null)
+            {
+                MessageBox.Show("Seleccione el usuario (dueño del vehículo)", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                comboUsuarios.Focus();
+                return;
+            }
+
             Vehiculo vehiculo = new Vehiculo
             {
                 Patente = txtPatente.Text,

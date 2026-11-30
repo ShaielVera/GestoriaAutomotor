@@ -67,7 +67,7 @@
             label1.Name = "label1";
             label1.Size = new Size(191, 30);
             label1.TabIndex = 0;
-            label1.Text = "Turnos Api View";
+            label1.Text = "Agenda de Turnos";
             // 
             // tabControl1
             // 
@@ -293,7 +293,8 @@
             // 
             // dtpHora
             // 
-            dtpHora.Format = DateTimePickerFormat.Time;
+            dtpHora.CustomFormat = "HH:mm";
+            dtpHora.Format = DateTimePickerFormat.Custom;
             dtpHora.ShowUpDown = true;
             dtpHora.Location = new Point(146, 79);
             dtpHora.Margin = new Padding(2);
@@ -379,7 +380,7 @@
             Margin = new Padding(2);
             Name = "TurnosApiView";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Turnos Api View";
+            Text = "Agenda de Turnos";
             tabControl1.ResumeLayout(false);
             tabPageLista.ResumeLayout(false);
             tabPageLista.PerformLayout();

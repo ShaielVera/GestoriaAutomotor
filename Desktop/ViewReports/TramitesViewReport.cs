@@ -42,10 +42,12 @@ namespace Desktop.ViewReports
 
             var tramites = listadoTramites ?? await _tramitesService.GetAllAsync();
 
-            var listaTramites = tramites?.OrderBy(t => t.TipoTramite)
+            var listaTramites = tramites?.OrderBy(t => t.FechaInicio)
+                .ThenBy(t => t.TipoTramite)
                 .Select(t => new
             {
                 t.Id,
+                Fecha = t.FechaInicio.ToString("dd/MM/yyyy"),
                 Tramite = t.TipoTramite,
                 t.Estado,
                 Patente = t.Vehiculo?.Patente,

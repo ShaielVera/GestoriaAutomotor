@@ -67,7 +67,7 @@
             label1.Name = "label1";
             label1.Size = new Size(191, 30);
             label1.TabIndex = 0;
-            label1.Text = "Empleados Api View";
+            label1.Text = "Gestión de Empleados";
             // 
             // tabControl1
             // 
@@ -372,7 +372,7 @@
             Margin = new Padding(2);
             Name = "EmpleadosApiView";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Empleados Api View";
+            Text = "Gestión de Empleados";
             tabControl1.ResumeLayout(false);
             tabPageLista.ResumeLayout(false);
             tabPageLista.PerformLayout();

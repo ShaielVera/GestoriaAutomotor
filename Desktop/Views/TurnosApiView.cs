@@ -77,6 +77,20 @@ namespace Desktop.Views
 
         private async void btnGuardar_Click(object sender, EventArgs e)
         {
+            //validamos que los datos esten completos antes de guardar
+            if (comboTramites.SelectedValue == null)
+            {
+                MessageBox.Show("Seleccione el trámite", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                comboTramites.Focus();
+                return;
+            }
+            if (comboEmpleados.SelectedValue == null)
+            {
+                MessageBox.Show("Seleccione el empleado", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                comboEmpleados.Focus();
+                return;
+            }
+
             Turno turno = new Turno
             {
                 Fecha = DateOnly.FromDateTime(dtpFecha.Value),

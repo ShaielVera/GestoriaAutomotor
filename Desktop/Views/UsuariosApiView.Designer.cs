@@ -67,7 +67,7 @@
             label1.Name = "label1";
             label1.Size = new Size(191, 30);
             label1.TabIndex = 0;
-            label1.Text = "Usuarios Api View";
+            label1.Text = "Gestión de Usuarios";
             // 
             // tabControl1
             // 
@@ -372,7 +372,7 @@
             Margin = new Padding(2);
             Name = "UsuariosApiView";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Usuarios Api View";
+            Text = "Gestión de Usuarios";
             tabControl1.ResumeLayout(false);
             tabPageLista.ResumeLayout(false);
             tabPageLista.PerformLayout();

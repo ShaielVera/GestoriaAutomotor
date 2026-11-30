@@ -62,8 +62,8 @@ namespace Backend.Data
 
             //cargamos datos semilla para la tabla Tramites
             modelBuilder.Entity<Tramite>().HasData(
-                new Tramite { Id = 1, TipoTramite = "Transferencia", Estado = "Pendiente", VehiculoId = 1 },
-                new Tramite { Id = 2, TipoTramite = "Cambio de radicación", Estado = "En proceso", VehiculoId = 2 }
+                new Tramite { Id = 1, TipoTramite = "Transferencia", Estado = "Pendiente", FechaInicio = new DateOnly(2026, 11, 10), VehiculoId = 1 },
+                new Tramite { Id = 2, TipoTramite = "Cambio de radicación", Estado = "En proceso", FechaInicio = new DateOnly(2026, 11, 10), VehiculoId = 2 }
             );
 
             //desactivamos la eliminación en cascada para la relación entre Vehiculo y Usuario usando Fluent API

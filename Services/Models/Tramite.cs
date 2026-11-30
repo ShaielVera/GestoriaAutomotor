@@ -9,6 +9,7 @@ namespace Services.Models
         public int Id { get; set; }
         public string TipoTramite { get; set; } = string.Empty;
         public string Estado { get; set; } = string.Empty;
+        public DateOnly FechaInicio { get; set; }   // dia en que se pidio el tramite
 
         public int VehiculoId { get; set; }
         public Vehiculo? Vehiculo { get; set; }

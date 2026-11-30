@@ -70,7 +70,7 @@
             label1.Name = "label1";
             label1.Size = new Size(191, 30);
             label1.TabIndex = 0;
-            label1.Text = "Pagos Api View";
+            label1.Text = "Registro de Pagos";
             // 
             // tabControl1
             // 
@@ -401,7 +401,7 @@
             Margin = new Padding(2);
             Name = "PagosApiView";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Pagos Api View";
+            Text = "Registro de Pagos";
             tabControl1.ResumeLayout(false);
             tabPageLista.ResumeLayout(false);
             tabPageLista.PerformLayout();

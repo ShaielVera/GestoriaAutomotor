@@ -61,10 +61,31 @@ namespace Desktop.Views
 
         private async void btnGuardar_Click(object sender, EventArgs e)
         {
+            //validamos que los datos esten completos antes de guardar
+            if (string.IsNullOrWhiteSpace(txtTipoTramite.Text))
+            {
+                MessageBox.Show("Complete el trámite", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtTipoTramite.Focus();
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(txtEstado.Text))
+            {
+                MessageBox.Show("Complete el estado", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtEstado.Focus();
+                return;
+            }
+            if (comboVehiculos.SelectedValue == null)
+            {
+                MessageBox.Show("Seleccione el vehículo", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                comboVehiculos.Focus();
+                return;
+            }
+
             Tramite tramite = new Tramite
             {
                 TipoTramite = txtTipoTramite.Text,
                 Estado = txtEstado.Text,
+                FechaInicio = DateOnly.FromDateTime(dtpFechaInicio.Value),
                 VehiculoId = comboVehiculos.SelectedValue != null ? (int)comboVehiculos.SelectedValue : 0
             };
             bool tramiteGuardado;
@@ -101,6 +122,7 @@ namespace Desktop.Views
         {
             txtTipoTramite.Text = "";
             txtEstado.Clear();
+            dtpFechaInicio.Value = DateTime.Today;
             comboVehiculos.SelectedIndex = -1;
         }
 
@@ -128,6 +150,7 @@ namespace Desktop.Views
             //llenamos los campos del formulario con los datos de trámite seleccionado
             txtTipoTramite.Text = tramiteModificado.TipoTramite;
             txtEstado.Text = tramiteModificado.Estado;
+            dtpFechaInicio.Value = tramiteModificado.FechaInicio.ToDateTime(TimeOnly.MinValue);
             if (tramiteModificado.VehiculoId != 0)
                 comboVehiculos.SelectedValue = tramiteModificado.VehiculoId;
             //cambiamos a la pestaña de agregar/editar
@@ -254,6 +277,21 @@ namespace Desktop.Views
             frmReporte.MdiParent = this.MdiParent;
             frmReporte.WindowState = FormWindowState.Maximized;
             frmReporte.Show();
+        }
+
+        private void btnFicha_Click(object sender, EventArgs e)
+        {
+            //ficha completa del tramite seleccionado en la grilla
+            var tramiteSeleccionado = dataGridTramites.CurrentRow?.DataBoundItem as Tramite;
+            if (tramiteSeleccionado == null)
+            {
+                MessageBox.Show("Seleccione un trámite de la lista", "Ver ficha", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            var frmFicha = new FichaTramiteViewReport(new List<Tramite> { tramiteSeleccionado });
+            frmFicha.MdiParent = this.MdiParent;
+            frmFicha.WindowState = FormWindowState.Maximized;
+            frmFicha.Show();
         }
     }
 }

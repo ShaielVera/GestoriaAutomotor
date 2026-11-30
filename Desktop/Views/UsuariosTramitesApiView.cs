@@ -77,6 +77,26 @@ namespace Desktop.Views
 
         private async void btnGuardar_Click(object sender, EventArgs e)
         {
+            //validamos que los datos esten completos antes de guardar
+            if (comboUsuarios.SelectedValue == null)
+            {
+                MessageBox.Show("Seleccione el usuario", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                comboUsuarios.Focus();
+                return;
+            }
+            if (comboTramites.SelectedValue == null)
+            {
+                MessageBox.Show("Seleccione el trámite", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                comboTramites.Focus();
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(txtRolUsuario.Text))
+            {
+                MessageBox.Show("Complete el rol", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtRolUsuario.Focus();
+                return;
+            }
+
             UsuarioTramite usuarioTramite = new UsuarioTramite
             {
                 UsuarioId = comboUsuarios.SelectedValue != null ? (int)comboUsuarios.SelectedValue : 0,

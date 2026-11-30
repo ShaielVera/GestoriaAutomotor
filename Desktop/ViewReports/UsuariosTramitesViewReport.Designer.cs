@@ -36,7 +36,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
             Name = "UsuariosTramitesViewReport";
-            Text = "Usuarios agrupados por Trámite";
+            Text = "Participantes por Trámite";
             Load += UsuariosTramitesViewReport_Load;
             ResumeLayout(false);
         }

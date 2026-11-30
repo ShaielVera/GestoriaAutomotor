@@ -72,7 +72,7 @@
             label1.Name = "label1";
             label1.Size = new Size(191, 30);
             label1.TabIndex = 0;
-            label1.Text = "Vehículos Api View";
+            label1.Text = "Gestión de Vehículos";
             // 
             // tabControl1
             // 
@@ -422,7 +422,7 @@
             Margin = new Padding(2);
             Name = "VehiculosApiView";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Vehículos Api View";
+            Text = "Gestión de Vehículos";
             tabControl1.ResumeLayout(false);
             tabPageLista.ResumeLayout(false);
             tabPageLista.PerformLayout();

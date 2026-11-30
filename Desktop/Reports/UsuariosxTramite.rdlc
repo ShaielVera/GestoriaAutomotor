@@ -372,7 +372,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>Gestoría del Automotor</Value>
+                      <Value>Gestoría del Automotor Vera</Value>
                       <Style>
                         <FontFamily>Segoe UI</FontFamily>
                         <FontSize>16pt</FontSize>
@@ -406,7 +406,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>Usuarios agrupados por Trámite</Value>
+                      <Value>Participantes por Trámite</Value>
                       <Style>
                         <FontFamily>Segoe UI</FontFamily>
                         <FontSize>11pt</FontSize>
@@ -513,7 +513,7 @@
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>Gestoría del Automotor</Value>
+                  <Value>Gestoría del Automotor Vera</Value>
                   <Style>
                     <FontFamily>Segoe UI</FontFamily>
                     <FontSize>8pt</FontSize>

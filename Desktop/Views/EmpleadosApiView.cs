@@ -48,6 +48,26 @@ namespace Desktop.Views
 
         private async void btnGuardar_Click(object sender, EventArgs e)
         {
+            //validamos que los datos esten completos antes de guardar
+            if (string.IsNullOrWhiteSpace(txtNombre.Text))
+            {
+                MessageBox.Show("Complete el nombre", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtNombre.Focus();
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(txtApellido.Text))
+            {
+                MessageBox.Show("Complete el apellido", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtApellido.Focus();
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(txtCargo.Text))
+            {
+                MessageBox.Show("Complete el cargo", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtCargo.Focus();
+                return;
+            }
+
             Empleado empleado = new Empleado
             {
                 Nombre = txtNombre.Text,

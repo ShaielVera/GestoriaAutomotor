@@ -62,6 +62,32 @@ namespace Desktop.Views
 
         private async void btnGuardar_Click(object sender, EventArgs e)
         {
+            //validamos que los datos esten completos antes de guardar
+            if (numMonto.Value <= 0)
+            {
+                MessageBox.Show("El monto tiene que ser mayor a cero", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                numMonto.Focus();
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(txtMetodoPago.Text))
+            {
+                MessageBox.Show("Complete el método de pago", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtMetodoPago.Focus();
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(txtEstadoPago.Text))
+            {
+                MessageBox.Show("Complete el estado del pago", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtEstadoPago.Focus();
+                return;
+            }
+            if (comboTurnos.SelectedValue == null)
+            {
+                MessageBox.Show("Seleccione el turno", "Faltan datos", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                comboTurnos.Focus();
+                return;
+            }
+
             Pago pago = new Pago
             {
                 Monto = numMonto.Value,

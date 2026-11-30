@@ -61,6 +61,7 @@
           <xs:complexType>
             <xs:sequence>
               <xs:element name="Id" msprop:Generator_UserColumnName="Id" msprop:Generator_ColumnPropNameInTable="IdColumn" msprop:Generator_ColumnPropNameInRow="Id" msprop:Generator_ColumnVarNameInTable="columnId" type="xs:string" minOccurs="0" />
+              <xs:element name="Fecha" msprop:Generator_UserColumnName="Fecha" msprop:Generator_ColumnPropNameInTable="FechaColumn" msprop:Generator_ColumnPropNameInRow="Fecha" msprop:Generator_ColumnVarNameInTable="columnFecha" type="xs:string" minOccurs="0" />
               <xs:element name="Tramite" msprop:Generator_UserColumnName="Tramite" msprop:Generator_ColumnPropNameInTable="TramiteColumn" msprop:Generator_ColumnPropNameInRow="Tramite" msprop:Generator_ColumnVarNameInTable="columnTramite" type="xs:string" minOccurs="0" />
               <xs:element name="Estado" msprop:Generator_UserColumnName="Estado" msprop:Generator_ColumnPropNameInTable="EstadoColumn" msprop:Generator_ColumnPropNameInRow="Estado" msprop:Generator_ColumnVarNameInTable="columnEstado" type="xs:string" minOccurs="0" />
               <xs:element name="Patente" msprop:Generator_UserColumnName="Patente" msprop:Generator_ColumnPropNameInTable="PatenteColumn" msprop:Generator_ColumnPropNameInRow="Patente" msprop:Generator_ColumnVarNameInTable="columnPatente" type="xs:string" minOccurs="0" />
@@ -87,6 +88,20 @@
               <xs:element name="Metodo" msprop:Generator_UserColumnName="Metodo" msprop:Generator_ColumnPropNameInTable="MetodoColumn" msprop:Generator_ColumnPropNameInRow="Metodo" msprop:Generator_ColumnVarNameInTable="columnMetodo" type="xs:string" minOccurs="0" />
               <xs:element name="Estado" msprop:Generator_UserColumnName="Estado" msprop:Generator_ColumnPropNameInTable="EstadoColumn" msprop:Generator_ColumnPropNameInRow="Estado" msprop:Generator_ColumnVarNameInTable="columnEstado" type="xs:string" minOccurs="0" />
               <xs:element name="Monto" msprop:Generator_UserColumnName="Monto" msprop:Generator_ColumnPropNameInTable="MontoColumn" msprop:Generator_ColumnPropNameInRow="Monto" msprop:Generator_ColumnVarNameInTable="columnMonto" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Ficha" msprop:Generator_RowClassName="FichaRow" msprop:Generator_RowEvHandlerName="FichaRowChangeEventHandler" msprop:Generator_RowDeletedName="FichaRowDeleted" msprop:Generator_RowDeletingName="FichaRowDeleting" msprop:Generator_RowEvArgName="FichaRowChangeEvent" msprop:Generator_TablePropName="Ficha" msprop:Generator_RowChangedName="FichaRowChanged" msprop:Generator_UserTableName="Ficha" msprop:Generator_RowChangingName="FichaRowChanging" msprop:Generator_TableClassName="FichaDataTable" msprop:Generator_TableVarName="tableFicha">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Id" msprop:Generator_UserColumnName="Id" msprop:Generator_ColumnPropNameInTable="IdColumn" msprop:Generator_ColumnPropNameInRow="Id" msprop:Generator_ColumnVarNameInTable="columnId" type="xs:string" minOccurs="0" />
+              <xs:element name="Orden" msprop:Generator_UserColumnName="Orden" msprop:Generator_ColumnPropNameInTable="OrdenColumn" msprop:Generator_ColumnPropNameInRow="Orden" msprop:Generator_ColumnVarNameInTable="columnOrden" type="xs:string" minOccurs="0" />
+              <xs:element name="Tramite" msprop:Generator_UserColumnName="Tramite" msprop:Generator_ColumnPropNameInTable="TramiteColumn" msprop:Generator_ColumnPropNameInRow="Tramite" msprop:Generator_ColumnVarNameInTable="columnTramite" type="xs:string" minOccurs="0" />
+              <xs:element name="Info1" msprop:Generator_UserColumnName="Info1" msprop:Generator_ColumnPropNameInTable="Info1Column" msprop:Generator_ColumnPropNameInRow="Info1" msprop:Generator_ColumnVarNameInTable="columnInfo1" type="xs:string" minOccurs="0" />
+              <xs:element name="Info2" msprop:Generator_UserColumnName="Info2" msprop:Generator_ColumnPropNameInTable="Info2Column" msprop:Generator_ColumnPropNameInRow="Info2" msprop:Generator_ColumnVarNameInTable="columnInfo2" type="xs:string" minOccurs="0" />
+              <xs:element name="Seccion" msprop:Generator_UserColumnName="Seccion" msprop:Generator_ColumnPropNameInTable="SeccionColumn" msprop:Generator_ColumnPropNameInRow="Seccion" msprop:Generator_ColumnVarNameInTable="columnSeccion" type="xs:string" minOccurs="0" />
+              <xs:element name="Detalle" msprop:Generator_UserColumnName="Detalle" msprop:Generator_ColumnPropNameInTable="DetalleColumn" msprop:Generator_ColumnPropNameInRow="Detalle" msprop:Generator_ColumnVarNameInTable="columnDetalle" type="xs:string" minOccurs="0" />
+              <xs:element name="Extra" msprop:Generator_UserColumnName="Extra" msprop:Generator_ColumnPropNameInTable="ExtraColumn" msprop:Generator_ColumnPropNameInRow="Extra" msprop:Generator_ColumnVarNameInTable="columnExtra" type="xs:string" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
