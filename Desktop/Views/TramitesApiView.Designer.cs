@@ -252,6 +252,7 @@
             dataGridTramites.Location = new Point(5, 47);
             dataGridTramites.Margin = new Padding(2);
             dataGridTramites.Name = "dataGridTramites";
+            dataGridTramites.CellFormatting += dataGridTramites_CellFormatting;
             dataGridTramites.ReadOnly = true;
             dataGridTramites.RowHeadersWidth = 62;
             dataGridTramites.SelectionMode = DataGridViewSelectionMode.FullRowSelect;

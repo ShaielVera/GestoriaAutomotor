@@ -29,6 +29,7 @@ namespace Backend.Controllers
             return await _context.Turnos
                 .Include(t => t.Tramite)
                 .ThenInclude(tr => tr.Vehiculo)
+                .ThenInclude(v => v.Usuario)
                 .Include(t => t.Empleado)
 				.Where(t => t.Empleado.Nombre.ToUpper().Contains(filtro) ||
 							t.Empleado.Apellido.ToUpper().Contains(filtro) ||
@@ -49,7 +50,7 @@ namespace Backend.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<Turno>> GetTurno(int id)
         {
-            var turno = await _context.Turnos.Include(t => t.Tramite).ThenInclude(tr => tr.Vehiculo).Include(t => t.Empleado).FirstOrDefaultAsync(t => t.Id == id);
+            var turno = await _context.Turnos.Include(t => t.Tramite).ThenInclude(tr => tr.Vehiculo).ThenInclude(v => v.Usuario).Include(t => t.Empleado).FirstOrDefaultAsync(t => t.Id == id);
 
             if (turno == null)
             {
@@ -121,7 +122,7 @@ namespace Backend.Controllers
         [HttpGet("deleteds")]
         public async Task<ActionResult<IEnumerable<Turno>>> GetDeleteds()
         {
-            return await _context.Turnos.IgnoreQueryFilters().Include(t => t.Tramite).ThenInclude(tr => tr.Vehiculo).Include(t => t.Empleado).Where(t => t.IsDeleted).ToListAsync();
+            return await _context.Turnos.IgnoreQueryFilters().Include(t => t.Tramite).ThenInclude(tr => tr.Vehiculo).ThenInclude(v => v.Usuario).Include(t => t.Empleado).Where(t => t.IsDeleted).ToListAsync();
         }
 
         [HttpPut("restore/{id}")]

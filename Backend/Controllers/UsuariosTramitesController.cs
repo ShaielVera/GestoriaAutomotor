@@ -30,6 +30,7 @@ namespace Backend.Controllers
                 .Include(ct => ct.Usuario)
                 .Include(ct => ct.Tramite)
                 .ThenInclude(t => t.Vehiculo)
+                .ThenInclude(v => v.Usuario)
                 .Where(ct => ct.RolUsuario.ToUpper().Contains(filtro))
                 .OrderBy(ct => ct.UsuarioId)
                 .ToListAsync();
@@ -46,7 +47,7 @@ namespace Backend.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<UsuarioTramite>> GetUsuarioTramite(int id)
         {
-            var usuarioTramite = await _context.UsuariosTramites.Include(ct => ct.Usuario).Include(ct => ct.Tramite).ThenInclude(t => t.Vehiculo).FirstOrDefaultAsync(ct => ct.Id == id);
+            var usuarioTramite = await _context.UsuariosTramites.Include(ct => ct.Usuario).Include(ct => ct.Tramite).ThenInclude(t => t.Vehiculo).ThenInclude(v => v.Usuario).FirstOrDefaultAsync(ct => ct.Id == id);
 
             if (usuarioTramite == null)
             {
@@ -118,7 +119,7 @@ namespace Backend.Controllers
         [HttpGet("deleteds")]
         public async Task<ActionResult<IEnumerable<UsuarioTramite>>> GetDeleteds()
         {
-            return await _context.UsuariosTramites.IgnoreQueryFilters().Include(ct => ct.Usuario).Include(ct => ct.Tramite).ThenInclude(t => t.Vehiculo).Where(ct => ct.IsDeleted).ToListAsync();
+            return await _context.UsuariosTramites.IgnoreQueryFilters().Include(ct => ct.Usuario).Include(ct => ct.Tramite).ThenInclude(t => t.Vehiculo).ThenInclude(v => v.Usuario).Where(ct => ct.IsDeleted).ToListAsync();
         }
 
         [HttpPut("restore/{id}")]

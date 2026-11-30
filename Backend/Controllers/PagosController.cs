@@ -32,6 +32,9 @@ namespace Backend.Controllers
                 .Include(p => p.Turno)
                 .ThenInclude(t => t.Tramite)
                 .ThenInclude(tr => tr.Vehiculo)
+                .ThenInclude(v => v.Usuario)
+                .Include(p => p.Turno)
+                .ThenInclude(t => t.Empleado)
                 .Where(p => !p.IsDeleted &&
                             (p.MetodoPago.ToUpper().Contains(filtro) ||
                             p.EstadoPago.ToUpper().Contains(filtro)))
@@ -50,7 +53,7 @@ namespace Backend.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<Pago>> GetPago(int id)
         {
-            var pago = await _context.Pagos.IgnoreQueryFilters().Include(p => p.Turno).ThenInclude(t => t.Tramite).ThenInclude(tr => tr.Vehiculo).FirstOrDefaultAsync(p => p.Id == id && !p.IsDeleted);
+            var pago = await _context.Pagos.IgnoreQueryFilters().Include(p => p.Turno).ThenInclude(t => t.Tramite).ThenInclude(tr => tr.Vehiculo).ThenInclude(v => v.Usuario).Include(p => p.Turno).ThenInclude(t => t.Empleado).FirstOrDefaultAsync(p => p.Id == id && !p.IsDeleted);
 
             if (pago == null)
             {
@@ -71,7 +74,7 @@ namespace Backend.Controllers
             }
 
             _context.Entry(pago).State = EntityState.Modified;
-            await EliminarTurnoSiEstaPagado(pago);
+            await CerrarTurnoSiEstaPagado(pago);
 
             try
             {
@@ -98,7 +101,7 @@ namespace Backend.Controllers
         public async Task<ActionResult<Pago>> PostPago(Pago pago)
         {
             _context.Pagos.Add(pago);
-            await EliminarTurnoSiEstaPagado(pago);
+            await CerrarTurnoSiEstaPagado(pago);
             await _context.SaveChangesAsync();
 
             return CreatedAtAction("GetPago", new { id = pago.Id }, pago);
@@ -124,7 +127,7 @@ namespace Backend.Controllers
         [HttpGet("deleteds")]
         public async Task<ActionResult<IEnumerable<Pago>>> GetDeleteds()
         {
-            return await _context.Pagos.IgnoreQueryFilters().Include(p => p.Turno).ThenInclude(t => t.Tramite).ThenInclude(tr => tr.Vehiculo).Where(p => p.IsDeleted).ToListAsync();
+            return await _context.Pagos.IgnoreQueryFilters().Include(p => p.Turno).ThenInclude(t => t.Tramite).ThenInclude(tr => tr.Vehiculo).ThenInclude(v => v.Usuario).Include(p => p.Turno).ThenInclude(t => t.Empleado).Where(p => p.IsDeleted).ToListAsync();
         }
 
         [HttpPut("restore/{id}")]
@@ -144,14 +147,22 @@ namespace Backend.Controllers
         }
 
         //si el pago esta "Pagado", el turno ya se cumplio: lo eliminamos (IsDeleted = true)
-        private async Task EliminarTurnoSiEstaPagado(Pago pago)
+        //y el tramite de ese turno queda "Finalizado"
+        private async Task CerrarTurnoSiEstaPagado(Pago pago)
         {
             if (pago.EstadoPago.Trim().ToUpper() == "PAGADO")
             {
-                var turno = await _context.Turnos.FindAsync(pago.TurnoId);
+                //IgnoreQueryFilters: para encontrar el turno aunque ya este eliminado (si se modifica un pago que ya estaba pagado)
+                var turno = await _context.Turnos.IgnoreQueryFilters().FirstOrDefaultAsync(t => t.Id == pago.TurnoId);
                 if (turno != null)
                 {
                     turno.IsDeleted = true;
+
+                    var tramite = await _context.Tramites.FindAsync(turno.TramiteId);
+                    if (tramite != null)
+                    {
+                        tramite.Estado = "Finalizado";
+                    }
                 }
             }
         }

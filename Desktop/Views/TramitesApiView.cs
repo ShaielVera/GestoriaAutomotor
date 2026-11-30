@@ -293,5 +293,16 @@ namespace Desktop.Views
             frmFicha.WindowState = FormWindowState.Maximized;
             frmFicha.Show();
         }
+
+        //los tramites finalizados se ven en gris en la grilla
+        private void dataGridTramites_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            var tramite = dataGridTramites.Rows[e.RowIndex].DataBoundItem as Tramite;
+            if (tramite != null && tramite.Estado.Trim().ToUpper() == "FINALIZADO")
+            {
+                e.CellStyle.ForeColor = Color.Gray;
+                e.CellStyle.BackColor = Color.Gainsboro;
+            }
+        }
     }
 }
